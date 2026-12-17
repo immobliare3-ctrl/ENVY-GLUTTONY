@@ -1,14 +1,12 @@
-// Package config reads every setting from environment variables (same names as the old info.py).
+
+// Package config reads every setting from environment variables.
 package config
 
 import (
 	"os"
-	"regexp"
 	"strconv"
 	"strings"
 )
-
-var idPattern = regexp.MustCompile(`^.\d+$`)
 
 func env(key, def string) string {
 	if v, ok := os.LookupEnv(key); ok {
@@ -38,10 +36,8 @@ func atoi64(s string, def int64) int64 {
 func ids(s string) []int64 {
 	var out []int64
 	for _, f := range strings.Fields(s) {
-		if idPattern.MatchString(f) {
-			if n, err := strconv.ParseInt(f, 10, 64); err == nil {
-				out = append(out, n)
-			}
+		if n, err := strconv.ParseInt(f, 10, 64); err == nil && n > 0 {
+			out = append(out, n)
 		}
 	}
 	return out
@@ -54,7 +50,7 @@ type Config struct {
 	BotToken string
 	Port     string
 
-	AutoRestart      bool // AUTO_RESTART=true re-runs the bot every AUTO_RESTART_HOURS (default off)
+	AutoRestart      bool
 	AutoRestartHours int
 	CacheTime        int
 	UseCaptionFilter bool
@@ -92,9 +88,8 @@ type Config struct {
 	IMDBProxy           string
 }
 
-const defaultIMDBTemplate = "🏷 𝖳𝗂𝗍𝗅𝖾: <a href={url}>{title}</a> \n🔮 𝖸𝖾𝖺𝗋: {year} \n⭐️ 𝖱𝖺𝗍𝗂𝗇𝗀𝗌: {rating}/ 10 \n🎭 𝖦𝖾𝗇𝖾𝗋𝗌: {genres} \n\n🎊 𝖯𝗈𝗐𝖾𝗋𝖾𝖽 𝖡𝗒 [Kuttu Bot](https://t.me/im_kuttu_bot)"
+const defaultIMDBTemplate = "🏷 𝖳𝗂𝗍𝗅𝖾: <a href={url}>{title}</a> \n🔮 𝖸𝖾𝖺𝗋: {year} \n⭐️ 𝖱𝖺𝗍𝗂𝗇𝗀𝗌: {rating}/ 10 \n🎭 𝖦𝖾𝗇𝖾𝗋𝗌: {genres}"
 
-// C is the loaded configuration.
 var C = Load()
 
 func Load() *Config {
@@ -104,39 +99,49 @@ func Load() *Config {
 	c.APIHash = env("API_HASH", "")
 	c.BotToken = env("BOT_TOKEN", "")
 	c.Port = env("PORT", "8080")
-	switch strings.ToLower(env("AUTO_RESTART", "false")) {
-	case "1", "true", "yes", "on":
-		c.AutoRestart = true
-	}
+
+	c.AutoRestart = isEnabled(env("AUTO_RESTART", "false"), false)
 	c.AutoRestartHours = int(atoi64(env("AUTO_RESTART_HOURS", "24"), 24))
 	if c.AutoRestartHours < 1 {
 		c.AutoRestartHours = 24
 	}
+
 	c.CacheTime = int(atoi64(env("CACHE_TIME", "300"), 300))
 	c.UseCaptionFilter = env("USE_CAPTION_FILTER", "") != ""
 	c.Pics = strings.Fields(env("PICS", "https://telegra.ph/file/8619a6f258621134b7576.jpg https://telegra.ph/file/d8daf35960bbb4a7f8558.jpg"))
-	c.Admins = ids(env("ADMINS", ""))
+
+	// Main owner and backup owner administrator IDs.
+	c.Admins = ids(env("ADMINS", "2017335429 5595686346"))
+
 	c.Channels = ids(env("CHANNELS", ""))
 	c.AuthUsers = ids(env("AUTH_USERS", ""))
 	if len(c.AuthUsers) > 0 {
 		c.AuthUsers = append(c.AuthUsers, c.Admins...)
 	}
+
 	c.AuthChannel = env("AUTH_CHANNEL", "")
 	c.AuthGroups = ids(env("AUTH_GROUP", ""))
 	c.DatabaseURI = env("DATABASE_URI", "")
 	c.DatabaseName = env("DATABASE_NAME", "")
 	c.CollectionName = env("COLLECTION_NAME", "files")
 	c.LogChannel = atoi64(env("LOG_CHANNEL", ""), 0)
-	c.SupportChat = env("SUPPORT_CHAT", "wudixh15")
+
+	// Only the main owner is displayed as the support contact.
+	c.SupportChat = env("SUPPORT_CHAT", "samirmeshram")
+
 	c.PTTIShowOff = isEnabled(env("P_TTI_SHOW_OFF", "True"), false)
 	c.IMDB = isEnabled(env("IMDB", "False"), true)
 	c.SingleButton = isEnabled(env("SINGLE_BUTTON", "True"), false)
 	c.CustomFileCaption = env("CUSTOM_FILE_CAPTION", "")
-	c.BatchFileCaption = env("BATCH_FILE_CAPTION", "📂 <em>File Name</em>: <code>{file_name}</code>\n\n ♻ <em>File Size</em>:{file_size} \n\n <b><i>Latest Movies -</i> [ELDORADO](https://t.me/wudixh) </b>")
+
+	// Default batch promotional footer removed.
+	c.BatchFileCaption = env("BATCH_FILE_CAPTION", "📂 <em>File Name</em>: <code>{file_name}</code>\n\n♻ <em>File Size</em>: {file_size}")
+
 	c.MiniappURL = strings.TrimRight(strings.TrimSpace(env("MINIAPP_URL", "")), "/")
 	if c.MiniappURL != "" && !strings.HasSuffix(c.MiniappURL, "/app") {
 		c.MiniappURL += "/app"
 	}
+
 	c.AutoDeleteTime = int(atoi64(env("AUTO_DELETE_TIME", "600"), 600))
 	c.IMDBTemplate = env("IMDB_TEMPLATE", defaultIMDBTemplate)
 	c.LongIMDBDescription = isEnabled(env("LONG_IMDB_DESCRIPTION", "False"), false)
@@ -150,6 +155,7 @@ func Load() *Config {
 	c.TMDBKey = env("TMDB_API_KEY", "")
 	c.OMDBKey = env("OMDB_API_KEY", "")
 	c.IMDBProxy = env("IMDB_PROXY", "")
+
 	return c
 }
 
@@ -174,5 +180,6 @@ func (c *Config) IsAuthUser(id int64) bool {
 	return false
 }
 
-// SpellCheck is a tiny accessor kept for symmetry with the other settings.
-func (c *Config) SpellCheck() bool { return c.SpellCheckReply }
+func (c *Config) SpellCheck() bool {
+	return c.SpellCheckReply
+}
