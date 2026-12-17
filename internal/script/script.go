@@ -1,3 +1,4 @@
+
 // Package script holds the user-facing texts (ported from Script.py).
 package script
 
@@ -14,11 +15,7 @@ const StartTxt = `<b>🌟 𝗪𝗲𝗹𝗰𝗼𝗺𝗲 {},</b>
 ⚡ 𝗢𝗻𝗲-𝗧𝗮𝗽 𝗙𝗶𝗹𝗲 𝗦𝗵𝗮𝗿𝗶𝗻𝗴
 ╰───────────────⭓
 
-💡 <b>Add me to your group and promote me as an Admin to unlock all features.</b>
-
-━━━━━━━━━━━━━━━━━━
-👨‍💻 <b>Developer:</b> @im_goutham_josh
-🚀 <b>Powered by Kuttu Bot™</b>`
+💡 <b>Add me to your group and promote me as an Admin to unlock all features.</b>`
 
 // HelpTxt
 const HelpTxt = `🙋 𝗛𝗲𝗹𝗹𝗼, {}!
@@ -59,10 +56,7 @@ const SourceTxt = `<b>📌 𝗢𝗽𝗲𝗻 𝗦𝗼𝘂𝗿𝗰𝗲 𝗡𝗼�
 
 𝖪𝗎𝗍𝗍𝗎 𝖡𝗈𝗍™ 𝗂𝗌 𝖺𝗇 𝗈𝗉𝖾𝗇-𝗌𝗈𝗎𝗋𝖼𝖾 𝗉𝗋𝗈𝗃𝖾𝖼𝗍 𝖻𝗎𝗂𝗅𝗍 𝗐𝗂𝗍𝗁 𝗅𝗈𝗏𝖾 𝖿𝗈𝗋 𝗍𝗁𝖾 𝖳𝖾𝗅𝖾𝗀𝗋𝖺𝗆 𝖼𝗈𝗆𝗆𝗎𝗇𝗂𝗍𝗒.
 
-🔗 𝖲𝗈𝗎𝗋𝖼𝖾 → <a href="https://github.com/GouthamSER/KuttuBot">𝖵𝗂𝖾𝗐 𝗈𝗇 𝖦𝗂𝗍𝖧𝗎𝖻 🚀</a>
-
-<b>👨‍💻 𝖣𝖾𝗏𝖾𝗅𝗈𝗉𝖾𝗋</b>
-• <a href="https://t.me/wudixh15">𝖦𝗈𝗎𝗍𝗁𝖺𝗆 𝖲𝖤𝖱</a>`
+🔗 𝖲𝗈𝗎𝗋𝖼𝖾 → <a href="https://github.com/GouthamSER/KuttuBot">𝖵𝗂𝖾𝗐 𝗈𝗇 𝖦𝗂𝗍𝖧𝗎𝖻 🚀</a>`
 
 // ManuelfilterTxt
 const ManuelfilterTxt = `🔧 <b>𝗛𝗲𝗹𝗽 — 𝗠𝗮𝗻𝘂𝗮𝗹 𝗙𝗶𝗹𝘁𝗲𝗿𝘀</b>
@@ -188,24 +182,10 @@ const ResultTxt = `✅ <b>𝖧𝖾𝗒 {}!  𝖨 𝖿𝗈𝗎𝗇𝖽 𝗂𝗍 �
 
 // CustomFileCaption
 const CustomFileCaption = `<b>📁 𝖥𝗂𝗅𝖾 𝖭𝖺𝗆𝖾 : {file_name}
-📦 𝖥𝗂𝗅𝖾 𝖲𝗂𝗓𝖾 : {file_size}
-
-┌────────────────┐
-✨ <a href="https://t.me/+53lB8qzQaGFlNDll">𝖩𝗈𝗂𝗇 𝖤𝗅𝖽𝗈𝗋𝖺𝖽𝗈 :)</a>
-└────────────────┘
-
-╭───────────────╮
-⚡ <b>Instant Link Generator</b>
-├ 🔗 <a href="https://t.me/file2linkkuttu_bot">File ² Link</a>
-├ 🔗 <a href="https://t.me/filestreamk_bot">File Stream Bot</a>
-╰───────────────╯
-
-<u><i>📌 Download this file and play it using VLC or MX Player for the best experience and to avoid sound issues.</i></u></b>`
+📦 𝖥𝗂𝗅𝖾 𝖲𝗂𝗓𝖾 : {file_size}</b>`
 
 // RestartTxt
-const RestartTxt = `✅ <b>𝗞𝘂𝘁𝘁𝘂 𝗕𝗼𝘁™  𝗥𝗲𝘀𝘁𝗮𝗿𝘁𝗲𝗱  🔄</b>
-
-⚡ @im_goutham_josh`
+const RestartTxt = `✅ <b>𝗞𝘂𝘁𝘁𝘂 𝗕𝗼𝘁™  𝗥𝗲𝘀𝘁𝗮𝗿𝘁𝗲𝗱  🔄</b>`
 
 // SpollNotFnd
 const SpollNotFnd = `😔 <b>𝖭𝗈𝗍𝗁𝗂𝗇𝗀 𝖥𝗈𝗎𝗇𝖽 🤷</b>
@@ -252,7 +232,7 @@ const OldMes = `⚠️ 𝖳𝗁𝗂𝗌 𝗂𝗌 𝖺𝗇 𝗈𝗅𝖽 𝗆𝖾�
 // MovNtFnd
 const MovNtFnd = `<b>❌ 𝖳𝗁𝗂𝗌 𝗆𝗈𝗏𝗂𝖾 𝗂𝗌 𝗇𝗈𝗍 𝗒𝖾𝗍 𝖺𝗏𝖺𝗂𝗅𝖺𝖻𝗅𝖾 𝗂𝗇 𝗈𝗎𝗋 𝖽𝖺𝗍𝖺𝖻𝖺𝗌𝖾 🎬</b>
 
-📩 𝖱𝖾𝗉𝗈𝗋𝗍 𝗍𝗈 𝖠𝖽𝗆𝗂𝗇 — @im_goutham_josh
+📩 𝖱𝖾𝗉𝗈𝗋𝗍 𝗍𝗈 𝖲𝗎𝗉𝗉𝗈𝗋𝗍 — @samirmeshram
 `
 
 // DmcaTxt
