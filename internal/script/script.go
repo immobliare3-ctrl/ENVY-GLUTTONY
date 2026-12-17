@@ -1,5 +1,5 @@
 
-// Package script holds the user-facing texts (ported from Script.py).
+ // Package script holds the user-facing texts (ported from Script.py).
 package script
 
 // StartTxt
@@ -54,14 +54,13 @@ const AboutTxt = `<b>𝗔𝗯𝗼𝘂𝘁 ☆•ʙᴀʏᴍᴀx•☆ 𝗕𝗼�
 // SourceTxt
 const SourceTxt = `<b>📌 𝗢𝗽𝗲𝗻 𝗦𝗼𝘂𝗿𝗰𝗲 𝗡𝗼𝘁𝗶𝗰𝗲</b>
 
-☆•ʙᴀʏᴍᴀx•☆ 𝗂𝗌 𝖺𝗇 𝗈𝗉𝖾𝗇-𝗌𝗈𝗎𝗋𝖼𝖾 𝗉𝗋𝗈𝗃𝖾𝖼𝗍 𝖻𝗎𝗂𝗅𝗍 𝗐𝗂𝗍𝗁 𝗅𝗈𝗏𝖾 𝖿𝗈𝗋 𝗍𝗁𝖾 𝖳𝖾𝗅𝖾𝗀𝗋𝖺𝗆 𝖼𝗈𝗆𝗆𝗎𝗇𝗂𝗍𝗒.
-
+☆•ʙᴀʏᴍᴀx•☆ 𝗂𝗌 𝖺𝗇 𝗈𝗉𝖾𝗇-𝗌𝗈𝗎𝗋𝖼𝖾 𝗉𝗋𝗈𝗃𝖾𝖼𝗍 𝖻𝗎𝗂𝗅𝗍 𝗐𝗂𝗍𝗁 𝗅𝗈𝗏𝖾 𝖿𝗈𝗋 𝗍𝗁𝖾 𝖳𝖾𝗅𝖾𝗀𝗋𝖺𝗆 𝖼𝗈𝗆𝗆𝗎𝗇𝗂𝗍𝗒.`
 
 // ManuelfilterTxt
 const ManuelfilterTxt = `🔧 <b>𝗛𝗲𝗹𝗽 — 𝗠𝗮𝗻𝘂𝗮𝗹 𝗙𝗶𝗹𝘁𝗲𝗿𝘀</b>
 
 ━━━━━━━━━━━━━━━━━━
-𝖥𝗂𝗅𝗍𝖾𝗋𝗌 𝗅𝖾𝗍 𝗒𝗈𝗎 𝗌𝖾𝗍 𝖺𝗎𝗍𝗈𝗆𝖺𝗍𝗂𝖼 𝗋𝖾𝗉𝗅𝗂𝖾𝗌 𝗍𝗈 𝗌𝗉𝖾𝖼𝗂𝖿𝗂𝖼 𝗄𝖾𝗒𝗐𝗈𝗋𝖽𝗌 𝗂𝗇 𝗒𝗈𝗎𝗋 𝗀𝗋𝗈𝗎𝗉.`
+𝖥𝗂𝗅𝗍𝖾𝗋𝗌 𝗅𝖾𝗍 𝗒𝗈𝗎 𝗌𝖾𝗍 𝖺𝗎𝗍𝗈𝗆𝖺𝗍𝗂𝖼 𝗋𝖾𝗉𝗅𝗂𝖾𝗌 𝗍𝗈 𝗌𝗉𝖾𝖼𝗂𝖿𝗂𝖼 𝗄𝖾𝗒𝗐𝗈𝗋𝖽𝗌 𝗂𝗇 𝗒𝗈𝗎𝗋 𝗀𝗋𝗈𝗎𝗉.
 
 ⚠️ <b>𝖭𝗈𝗍𝖾</b>
   𝟣. 𝖡𝗈𝗍 𝗆𝗎𝗌𝗍 𝗁𝖺𝗏𝖾 𝖺𝖽𝗆𝗂𝗇 𝗉𝗋𝗂𝗏𝗂𝗅𝖾𝗀𝖾𝗌
