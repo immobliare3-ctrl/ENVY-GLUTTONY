@@ -108,7 +108,7 @@ func Load() *Config {
 
 	c.CacheTime = int(atoi64(env("CACHE_TIME", "300"), 300))
 	c.UseCaptionFilter = env("USE_CAPTION_FILTER", "") != ""
-	c.Pics = strings.Fields(env("PICS", "https://telegra.ph/file/8619a6f258621134b7576.jpg https://telegra.ph/file/d8daf35960bbb4a7f8558.jpg"))
+	c.Pics = strings.Fields(env("PICS", "https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/ysxzsxs9ftgxawkkkayd https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/gvq2zaenuepkyegyfsty"))
 
 	// Main owner and backup owner administrator IDs.
 	c.Admins = ids(env("ADMINS", "2017335429 5595686346"))
